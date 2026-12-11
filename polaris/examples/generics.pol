@@ -1,0 +1,33 @@
+// Generics example from README section 7 (C++ template style <T>).
+//
+// Expected output:
+//   1 2 42 polaris
+// (swap is called twice below -- inferred, then explicit -- so x and y
+// end up back in their original order.)
+
+fn swap<T>(a: &T, b: &T) {
+    tmp = a
+    a = b
+    b = tmp
+}
+
+class Box<T> {
+    val: T
+
+    fn init(self, v: T) {
+        self.val = v
+    }
+
+    fn get(self) -> T {
+        return self.val
+    }
+}
+
+x = 1
+y = 2
+swap(&x, &y)            // T inferred as int
+swap<int>(&x, &y)       // explicit type argument (swaps back)
+
+b1 = Box<int>(42)       // explicit Box<int>
+b2 = Box("polaris")     // inferred Box<string>
+print(x, y, b1.get(), b2.get())

@@ -1,0 +1,19 @@
+// Mutable reference examples from README section 5.
+//
+// Expected output:
+//   15
+//   1 99 3
+
+fn add_ten(n: &int) {
+    n = n + 10        // automatically writes through to the caller's variable
+}
+
+x = 5
+add_ten(&x)
+print(x)              // 15
+
+// Works with array elements and local aliases too
+arr = [1, 2, 3]
+r: &int = &arr[1]
+r = 99
+print(arr)            // 1 99 3

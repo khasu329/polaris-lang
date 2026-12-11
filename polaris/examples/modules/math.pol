@@ -1,0 +1,17 @@
+// Module example from README section 8: this file is loaded by
+// main.pol via `import math`.
+
+SCALE = 2
+
+fn double(x: int) -> int {
+    return x * SCALE
+}
+
+class Vec2 {
+    x: int
+    y: int
+    fn init(self, x: int, y: int) {
+        self.x = x
+        self.y = y
+    }
+}

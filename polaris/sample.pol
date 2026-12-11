@@ -1,0 +1,28 @@
+// Sample program from the README Quick Start.
+//
+// Reads a count N followed by N integers from standard input,
+// sorts them in ascending order (bubble sort), and prints them
+// space-separated on one line.
+//
+// Example:
+//   printf "5 5 3 1 4 2\n" | cargo run -- sample.pol
+//   -> 1 2 3 4 5
+
+N: int = input()
+A: int[N] = input()
+
+flag: bool = true
+for step: int in [0..N] {
+    if !flag {
+        break
+    }
+    flag = false
+    for i: int in [0..N - 1] {
+        if A[i] > A[i + 1] {
+            [A[i], A[i + 1]] = [A[i + 1], A[i]]
+            flag = true
+        }
+    }
+}
+
+print(A)

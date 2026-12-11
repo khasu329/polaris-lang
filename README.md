@@ -42,6 +42,11 @@ cargo build --release
 ./target/release/polaris sample.pol < input.txt
 ```
 
+Small runnable programs illustrating the features in sections 3–8 live in
+[`polaris/examples/`](polaris/examples/) (modules example:
+`cargo run -- examples/modules/main.pol`). They are covered by
+`cargo test`, so their output always matches what this README documents.
+
 ---
 
 ## 2. Basics: Variables, Type Inference & I/O

@@ -1,0 +1,21 @@
+// Dynamic array examples from README section 4:
+// push/pop/len/clear and dynamic 2D arrays.
+//
+// Expected output:
+//   3
+//   1 2 3 4
+
+nums = [10, 20, 30]   // inferred as int[]
+nums.push(40)         // [10, 20, 30, 40]
+last = nums.pop()     // returns 40; nums is [10, 20, 30]
+print(nums.len())     // 3
+
+// Empty array literals require a type annotation
+tags: string[] = []
+tags.push("v0.4")
+
+// Dynamic 2D array
+mat: int[][] = []
+mat.push([1, 2, 3])
+mat[0].push(4)
+print(mat[0])         // 1 2 3 4

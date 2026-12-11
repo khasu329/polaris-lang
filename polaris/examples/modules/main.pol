@@ -1,0 +1,11 @@
+// Module example from README section 8.
+// Run from the polaris/ directory:
+//   cargo run -- examples/modules/main.pol
+//
+// Expected output:
+//   6 2
+
+import math                   // loads math.pol (next to this file) as `math`
+
+v = math.Vec2(3, 4)
+print(math.double(v.x), math.SCALE)

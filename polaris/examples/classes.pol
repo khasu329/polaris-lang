@@ -1,0 +1,28 @@
+// Class example from README section 6: constructors (init),
+// methods, and automatic destructors (drop / RAII).
+//
+// Expected output:
+//   15
+//   Counter dropped at 15
+
+class Counter {
+    val: int = 0
+
+    fn init(self, start: int) {
+        self.val = start
+    }
+
+    fn inc(self, delta: int) -> int {
+        self.val = self.val + delta
+        return self.val
+    }
+
+    fn drop(self) {
+        print("Counter dropped at", self.val)
+    }
+}
+
+if true {
+    c = Counter(10)
+    print(c.inc(5))   // 15
+}                     // c.drop() runs automatically when leaving this block
